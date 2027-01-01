@@ -1,0 +1,36 @@
+# Dependencies and generated output
+node_modules/
+/build/
+/.svelte-kit/
+/.vite/
+/coverage/
+/.npm-cache/
+
+# Firebase caches and local deployment state
+/.firebase/
+firebase-debug.log*
+firestore-debug.log*
+database-debug.log*
+ui-debug.log*
+pubsub-debug.log*
+/portfolio-project.txt
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc.local
+*-service-account.json
+service-account*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db

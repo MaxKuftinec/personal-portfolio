@@ -1,31 +1,45 @@
-# Amirul Sapar
+# Amirul Sapar — Software Engineering Portfolio
 
-The build folder contains the static site. Only that folder is published. Open the standalone HTML preview separately or serve build with a local HTTP server
+A personal portfolio showcasing software engineering experience, projects and technical background. The homepage includes a downloadable résumé
 
-## First release on Windows
+## Architecture
 
-Review the site and public résumé first. With Node.js 22.12+ and npm installed, open PowerShell in the extracted folder and run
+- `src/routes/+page.svelte` contains the portfolio page and its styles
+- `src/routes/+layout.js` enables prerendering and disables client-side hydration. SvelteKit's static adapter produces HTML and assets in `build/`
+- `static/` contains the public résumé PDF, the self-hosted Manrope font and its SIL Open Font License. To update the PDF, edit `resume.html` and print to A4 without headers or footers
+- `firebase.json` sets `build/` as the Firebase Hosting public directory
 
-```powershell
-.\publish.ps1
+## Prerequisites
+
+Use Node.js 22.12 or later and npm. Node.js 24 is the recommended development version
+
+## Local development
+
+```sh
+npm ci
+npm run dev
 ```
 
-The script uses the Firebase CLI to sign in, create a separate project with a random suffix and deploy Hosting only. Choose your personal account. No billing setup is requested. Keep portfolio-project.txt for later releases. If creation succeeds but deployment fails, retry the deploy command below using the saved project ID
+Open the local URL printed by Vite
 
-## Edits
+## Production build
 
-Edit src/routes/+page.svelte. For résumé changes edit resume.html and print it to static/Amirul-Sapar.pdf on A4 without headers or footers. Then run
-
-```powershell
-npm ci
+```sh
 npm run build
 npm run preview
 ```
 
-After review, stop the preview with Ctrl+C and publish to the saved project
+Vite previews the production build locally. Check the homepage, navigation, font and résumé download before publishing. Commit `package-lock.json` when dependencies change. The generated `build/` directory is ignored by Git
 
-```powershell
-npx firebase-tools deploy --only hosting --project (Get-Content portfolio-project.txt)
+## Firebase Hosting workflow
+
+For the first release, select a Firebase project with Hosting enabled and install the [Firebase CLI](https://firebase.google.com/docs/cli). From the repository root, use the intended project ID explicitly
+
+```sh
+firebase login
+npm ci
+npm run build
+firebase deploy --only hosting --project YOUR_PROJECT_ID
 ```
 
-Manrope is bundled under the SIL Open Font License in static/Manrope-LICENSE.txt
+For later releases, rebuild and deploy to the same project ID. See the [Firebase Hosting quickstart](https://firebase.google.com/docs/hosting/quickstart) for project setup and Hosting configuration
