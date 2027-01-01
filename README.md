@@ -6,7 +6,7 @@ A personal portfolio showcasing software engineering experience, projects and te
 
 - `src/routes/+page.svelte` contains the portfolio page and its styles
 - `src/routes/+layout.js` enables prerendering and disables client-side hydration. SvelteKit's static adapter produces HTML and assets in `build/`
-- `static/` contains the public résumé PDF, the self-hosted Manrope font and its SIL Open Font License. To update the PDF, edit `resume.html` and print to A4 without headers or footers
+- `static/` contains the artwork and portrait in `images/`, the public résumé PDF, the self-hosted Manrope font and its SIL Open Font License. To update the PDF, edit `resume.html` and print to A4 without headers or footers
 - `firebase.json` sets `build/` as the Firebase Hosting public directory
 
 ## Prerequisites
